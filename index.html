@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Hydro-Gen: The Zero-Emission Roadmap - Learn about hydrogen fuel cells and their role in Manitoba's clean energy future.">
+    <title>Hydro-Gen | The Zero-Emission Roadmap</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'carbon': '#050505',
+                        'carbon-light': '#0a0a0a',
+                        'carbon-card': '#111111',
+                        'neon-blue': '#00d4ff',
+                        'neon-green': '#39ff14',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-carbon text-white font-sans">
+    <!-- Particle Background -->
+    <div class="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="container flex items-center justify-between py-4">
+            <a href="index.html" class="logo">Hydro-Gen</a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="redox-engine.html" class="nav-link">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link">The Manitoba Future</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-nav-toggle" class="md:hidden text-white p-2" aria-label="Toggle menu"
+                aria-expanded="false">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-card border-t border-white/10">
+            <div class="container py-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="redox-engine.html" class="nav-link">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link">The Manitoba Future</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero relative">
+        <img src="images/manitoba-green.png" alt="Manitoba green energy landscape" class="hero-bg">
+
+        <div class="container relative z-10">
+            <div class="max-w-3xl">
+                <p class="text-neon-blue text-lg mb-4 fade-in">The Vision</p>
+                <h1 class="gradient-text mb-6 fade-in" style="animation-delay: 0.1s;">
+                    The Zero-Emission<br>Roadmap
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 fade-in" style="animation-delay: 0.2s;">
+                    Discover how hydrogen fuel cells are transforming transportation and energy —
+                    one chemical reaction at a time.
+                </p>
+                <div class="flex flex-wrap gap-4 fade-in" style="animation-delay: 0.3s;">
+                    <a href="redox-engine.html" class="btn-primary">Explore the Chemistry</a>
+                    <a href="#introduction" class="btn-secondary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="introduction" class="section">
+        <div class="container">
+            <div class="grid-2 items-center">
+                <div class="fade-in">
+                    <h2 class="mb-4">Why Hydrogen?</h2>
+                    <p class="text-gray-300 text-lg mb-4">
+                        Hydrogen fuel cells represent one of the most promising solutions for clean transportation
+                        in a world facing climate change. Instead of burning fossil fuels, fuel cells convert
+                        chemical energy directly into electrical energy, producing nothing but water as a by-product.
+                    </p>
+                    <p class="text-gray-300 text-lg">
+                        This makes hydrogen a powerful candidate for reducing greenhouse gas emissions while still
+                        meeting the world's growing energy demands. By understanding the chemistry behind hydrogen
+                        fuel cells, we can see how simple reactions at the atomic level can power vehicles, cities,
+                        and industries without releasing carbon dioxide into the atmosphere.
+                    </p>
+                </div>
+                <div class="slide-in-right">
+                    <div class="card glow-blue">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-full bg-neon-blue/20 flex items-center justify-center">
+                                <span class="text-2xl">⚡</span>
+                            </div>
+                            <h3 class="text-xl">Zero Emissions</h3>
+                        </div>
+                        <p class="text-gray-400">
+                            The only by-product of a hydrogen fuel cell is pure water — no CO₂, no pollutants,
+                            just H₂O.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chemistry Hook Section -->
+    <section class="section section-dark">
+        <div class="container text-center">
+            <div class="max-w-3xl mx-auto fade-in">
+                <h2 class="mb-4">The Chemistry Hook</h2>
+                <p class="text-gray-300 text-lg mb-8">
+                    At the core of a hydrogen fuel cell is a <span class="text-neon-blue">redox reaction</span> —
+                    a process where electrons are transferred between molecules to release energy.
+                </p>
+
+                <div class="formula text-2xl md:text-3xl glow-blue">
+                    2H₂(g) + O₂(g) → 2H₂O(l)
+                </div>
+
+                <p class="text-gray-400 mt-6">
+                    This single reaction explains how chemical bonds are broken and formed to release usable energy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-12 fade-in">Explore the Science</h2>
+
+            <div class="grid-3">
+                <a href="redox-engine.html" class="card fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">⚛️</div>
+                    <h3 class="text-xl mb-2">The Redox Engine</h3>
+                    <p class="text-gray-400">
+                        Dive into the oxidation and reduction reactions that power fuel cells.
+                    </p>
+                    <span class="text-neon-blue mt-4 inline-block">Learn more →</span>
+                </a>
+
+                <a href="gas-lab.html" class="card fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">🧪</div>
+                    <h3 class="text-xl mb-2">The Gas Lab</h3>
+                    <p class="text-gray-400">
+                        Understand how gas laws and molecular bonding make hydrogen storage possible.
+                    </p>
+                    <span class="text-neon-blue mt-4 inline-block">Learn more →</span>
+                </a>
+
+                <a href="manitoba-future.html" class="card fade-in" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4">🌿</div>
+                    <h3 class="text-xl mb-2">The Manitoba Future</h3>
+                    <p class="text-gray-400">
+                        See how Manitoba is positioned to lead in green hydrogen production.
+                    </p>
+                    <span class="text-neon-blue mt-4 inline-block">Learn more →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="logo mb-4">Hydro-Gen</p>
+            <p class="text-gray-500 text-sm">
+                Grade 11 Chemistry (30S) Final Project — Manitoba Curriculum<br>
+                Understanding the Science Behind Hydrogen Fuel Cells
+            </p>
+            <p class="text-gray-600 text-xs mt-4">
+                © 2026 Hydro-Gen Educational Project
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

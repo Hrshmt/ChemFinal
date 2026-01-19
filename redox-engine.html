@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about oxidation and reduction reactions inside a PEM hydrogen fuel cell.">
+    <title>The Redox Engine | Hydro-Gen</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'carbon': '#050505',
+                        'carbon-light': '#0a0a0a',
+                        'carbon-card': '#111111',
+                        'neon-blue': '#00d4ff',
+                        'neon-green': '#39ff14',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-carbon text-white font-sans">
+    <!-- Particle Background -->
+    <div class="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="container flex items-center justify-between py-4">
+            <a href="index.html" class="logo">Hydro-Gen</a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="redox-engine.html" class="nav-link active">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link">The Manitoba Future</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-nav-toggle" class="md:hidden text-white p-2" aria-label="Toggle menu"
+                aria-expanded="false">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-card border-t border-white/10">
+            <div class="container py-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="redox-engine.html" class="nav-link active">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link">The Manitoba Future</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 relative">
+        <img src="images/fuel-cell-bg.png" alt="Fuel cell abstract background" class="hero-bg" style="opacity: 0.15;">
+
+        <div class="container relative z-10">
+            <p class="text-neon-blue mb-2 fade-in">Chemical Reactions Inside a Fuel Cell</p>
+            <h1 class="gradient-text mb-6 fade-in">The Redox Engine</h1>
+            <p class="text-xl text-gray-300 max-w-2xl fade-in">
+                Explore how oxidation and reduction work together to convert hydrogen and oxygen
+                into electricity and water.
+            </p>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid-2 items-center gap-4">
+                <div class="fade-in">
+                    <h2 class="mb-4">Understanding Redox Reactions</h2>
+                    <p class="text-gray-300 text-lg mb-4">
+                        <strong class="text-neon-blue">Oxidation</strong> and <strong
+                            class="text-neon-green">reduction</strong>
+                        always happen together in a redox reaction. When one substance loses electrons (oxidation),
+                        another substance must gain those electrons (reduction).
+                    </p>
+                    <p class="text-gray-300 text-lg mb-6">
+                        In a hydrogen fuel cell, this electron transfer is what generates the electrical current
+                        that can power a vehicle or charge a battery.
+                    </p>
+
+                    <div class="flex gap-4 flex-wrap">
+                        <div class="card flex-1 min-w-[200px]">
+                            <h3 class="text-neon-blue text-lg mb-2">LEO</h3>
+                            <p class="text-gray-400">
+                                <strong>L</strong>oss of <strong>E</strong>lectrons = <strong>O</strong>xidation
+                            </p>
+                        </div>
+                        <div class="card flex-1 min-w-[200px]">
+                            <h3 class="text-neon-green text-lg mb-2">GER</h3>
+                            <p class="text-gray-400">
+                                <strong>G</strong>ain of <strong>E</strong>lectrons = <strong>R</strong>eduction
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide-in-right">
+                    <div class="formula text-xl text-center glow-blue p-6">
+                        <p class="text-sm text-gray-400 mb-2">Overall Reaction</p>
+                        2H₂(g) + O₂(g) → 2H₂O(l) + Energy
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Diagram Section -->
+    <section class="section section-dark" id="fuel-cell-diagram">
+        <div class="container">
+            <h2 class="text-center mb-8 fade-in">Interactive PEM Fuel Cell Diagram</h2>
+            <p class="text-center text-gray-400 mb-8 fade-in">
+                Click on the <span class="text-neon-blue">Anode</span> or <span class="text-neon-green">Cathode</span>
+                to learn about each half-reaction.
+            </p>
+
+            <div class="diagram-container fade-in">
+                <!-- SVG Fuel Cell Diagram -->
+                <svg viewBox="0 0 800 400" class="fuel-cell-svg w-full max-w-3xl mx-auto">
+                    <!-- Background -->
+                    <rect x="0" y="0" width="800" height="400" fill="#0a0a0a" rx="10" />
+
+                    <!-- Anode Side -->
+                    <rect id="anode-area" class="clickable-area" x="50" y="50" width="250" height="300" fill="#111"
+                        stroke="#00d4ff" stroke-width="2" rx="5" style="cursor: pointer;" />
+                    <text x="175" y="90" text-anchor="middle" fill="#00d4ff" font-size="20"
+                        font-weight="bold">ANODE</text>
+                    <text x="175" y="115" text-anchor="middle" fill="#666" font-size="14">(Oxidation)</text>
+
+                    <!-- H2 molecules entering -->
+                    <circle cx="100" cy="180" r="15" fill="#00d4ff" opacity="0.6" />
+                    <circle cx="130" cy="180" r="15" fill="#00d4ff" opacity="0.6" />
+                    <text x="115" y="185" text-anchor="middle" fill="#fff" font-size="12">H₂</text>
+
+                    <circle cx="100" cy="240" r="15" fill="#00d4ff" opacity="0.6" />
+                    <circle cx="130" cy="240" r="15" fill="#00d4ff" opacity="0.6" />
+                    <text x="115" y="245" text-anchor="middle" fill="#fff" font-size="12">H₂</text>
+
+                    <!-- Electrons leaving anode -->
+                    <text x="200" y="200" text-anchor="middle" fill="#00d4ff" font-size="14">e⁻ →</text>
+                    <text x="200" y="260" text-anchor="middle" fill="#00d4ff" font-size="14">e⁻ →</text>
+
+                    <!-- Proton Exchange Membrane (Center) -->
+                    <rect x="330" y="50" width="140" height="300" fill="#222" stroke="#444" stroke-width="2" rx="5" />
+                    <text x="400" y="200" text-anchor="middle" fill="#888" font-size="14"
+                        transform="rotate(-90, 400, 200)">
+                        PROTON EXCHANGE MEMBRANE
+                    </text>
+
+                    <!-- Protons through membrane -->
+                    <text x="400" y="140" text-anchor="middle" fill="#00d4ff" font-size="12">H⁺ →</text>
+                    <text x="400" y="180" text-anchor="middle" fill="#00d4ff" font-size="12">H⁺ →</text>
+                    <text x="400" y="220" text-anchor="middle" fill="#00d4ff" font-size="12">H⁺ →</text>
+                    <text x="400" y="260" text-anchor="middle" fill="#00d4ff" font-size="12">H⁺ →</text>
+
+                    <!-- Cathode Side -->
+                    <rect id="cathode-area" class="clickable-area" x="500" y="50" width="250" height="300" fill="#111"
+                        stroke="#39ff14" stroke-width="2" rx="5" style="cursor: pointer;" />
+                    <text x="625" y="90" text-anchor="middle" fill="#39ff14" font-size="20"
+                        font-weight="bold">CATHODE</text>
+                    <text x="625" y="115" text-anchor="middle" fill="#666" font-size="14">(Reduction)</text>
+
+                    <!-- O2 molecules entering -->
+                    <circle cx="700" cy="180" r="18" fill="#39ff14" opacity="0.4" />
+                    <circle cx="700" cy="220" r="18" fill="#39ff14" opacity="0.4" />
+                    <text x="700" y="200" text-anchor="middle" fill="#fff" font-size="12">O₂</text>
+
+                    <!-- Water molecules leaving -->
+                    <circle cx="600" cy="280" r="12" fill="#00d4ff" opacity="0.5" />
+                    <circle cx="580" cy="290" r="10" fill="#39ff14" opacity="0.5" />
+                    <circle cx="620" cy="290" r="10" fill="#39ff14" opacity="0.5" />
+                    <text x="600" y="320" text-anchor="middle" fill="#aaa" font-size="11">H₂O</text>
+
+                    <!-- External Circuit (Top) -->
+                    <path d="M 270 50 Q 400 -20 530 50" fill="none" stroke="#00d4ff" stroke-width="3"
+                        stroke-dasharray="5,5" />
+                    <text x="400" y="20" text-anchor="middle" fill="#00d4ff" font-size="12">External Circuit (e⁻
+                        flow)</text>
+
+                    <!-- Labels -->
+                    <text x="80" y="380" fill="#00d4ff" font-size="12">H₂ IN</text>
+                    <text x="680" y="380" fill="#39ff14" font-size="12">O₂ IN</text>
+                    <text x="560" y="380" fill="#888" font-size="12">H₂O OUT</text>
+                </svg>
+
+                <!-- Button Controls -->
+                <div class="flex justify-center gap-4 mt-6">
+                    <button id="anode-btn" class="btn-secondary">
+                        Click: Anode
+                    </button>
+                    <button id="cathode-btn" class="btn-primary">
+                        Click: Cathode
+                    </button>
+                </div>
+
+                <!-- Info Panel -->
+                <div id="diagram-info" class="info-panel mt-6">
+                    <h3 id="info-title" class="text-xl mb-4 gradient-text"></h3>
+                    <div id="info-content" class="text-gray-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalyst Section -->
+    <section class="section">
+        <div class="container">
+            <div class="max-w-3xl mx-auto text-center fade-in">
+                <h2 class="mb-6">The Role of the Platinum Catalyst</h2>
+                <p class="text-gray-300 text-lg mb-6">
+                    The platinum catalyst plays a critical role by <span class="text-neon-blue">lowering the activation
+                        energy</span>
+                    needed to break the H₂ molecules apart. Without the catalyst, the reaction would happen too slowly
+                    to be useful.
+                </p>
+                <p class="text-gray-300 text-lg mb-6">
+                    Once separated, the protons (H⁺) move through the proton exchange membrane, while the electrons
+                    are forced to travel through an external circuit. This movement of electrons is what generates
+                    <span class="text-neon-green">electric current</span>.
+                </p>
+                <div class="card glow-blue inline-block">
+                    <p class="text-lg">
+                        By controlling the path of electrons, the fuel cell converts <strong>chemical energy</strong>
+                        directly into <strong>electrical energy</strong> with extremely high efficiency and
+                        <span class="text-neon-green">zero harmful emissions</span>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation to Next Page -->
+    <section class="section section-dark">
+        <div class="container text-center">
+            <p class="text-gray-400 mb-4">Continue Learning</p>
+            <h3 class="text-2xl mb-6">Next: The Gas Lab</h3>
+            <p class="text-gray-300 mb-6 max-w-xl mx-auto">
+                Explore how gas laws like Boyle's Law apply to hydrogen storage, and understand
+                the chemical bonds that store energy in fuel cells.
+            </p>
+            <a href="gas-lab.html" class="btn-primary">Explore Gas Laws →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="logo mb-4">Hydro-Gen</p>
+            <p class="text-gray-500 text-sm">
+                Grade 11 Chemistry (30S) Final Project — Manitoba Curriculum<br>
+                Understanding the Science Behind Hydrogen Fuel Cells
+            </p>
+            <p class="text-gray-600 text-xs mt-4">
+                © 2026 Hydro-Gen Educational Project
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

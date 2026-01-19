@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn how Manitoba is positioned to lead in green hydrogen production using hydroelectric power.">
+    <title>The Manitoba Future | Hydro-Gen</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'carbon': '#050505',
+                        'carbon-light': '#0a0a0a',
+                        'carbon-card': '#111111',
+                        'neon-blue': '#00d4ff',
+                        'neon-green': '#39ff14',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-carbon text-white font-sans">
+    <!-- Particle Background -->
+    <div class="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="container flex items-center justify-between py-4">
+            <a href="index.html" class="logo">Hydro-Gen</a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="redox-engine.html" class="nav-link">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link active">The Manitoba Future</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-nav-toggle" class="md:hidden text-white p-2" aria-label="Toggle menu"
+                aria-expanded="false">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-card border-t border-white/10">
+            <div class="container py-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="redox-engine.html" class="nav-link">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link active">The Manitoba Future</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16 relative">
+        <img src="images/manitoba-green.png" alt="Manitoba green energy landscape" class="hero-bg"
+            style="opacity: 0.2;">
+
+        <div class="container relative z-10">
+            <p class="text-neon-green mb-2 fade-in">Chemistry in Action</p>
+            <h1 class="gradient-text mb-6 fade-in">The Manitoba Future</h1>
+            <p class="text-xl text-gray-300 max-w-2xl fade-in">
+                See how Manitoba's abundant hydroelectric power positions the province to lead
+                Canada's green hydrogen revolution.
+            </p>
+        </div>
+    </section>
+
+    <!-- Green Hydrogen Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid-2 items-center gap-4">
+                <div class="fade-in">
+                    <h2 class="mb-4">What is Green Hydrogen?</h2>
+                    <p class="text-gray-300 text-lg mb-4">
+                        Manitoba is uniquely positioned to lead in hydrogen fuel technology because of its
+                        <span class="text-neon-blue">abundant hydroelectric power</span>. Hydroelectric energy
+                        can be used to split water into hydrogen and oxygen through a process called
+                        <strong>electrolysis</strong>.
+                    </p>
+                    <div class="formula my-4">
+                        2H₂O(l) → 2H₂(g) + O₂(g)
+                    </div>
+                    <p class="text-gray-300 text-lg">
+                        When the electricity for electrolysis comes from renewable sources like hydro power,
+                        the hydrogen produced is called <span class="text-neon-green">"green hydrogen"</span> —
+                        because the entire production process is nearly carbon-free.
+                    </p>
+                </div>
+
+                <div class="slide-in-right">
+                    <div class="card">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div
+                                class="w-16 h-16 rounded-full bg-neon-green/20 flex items-center justify-center text-3xl">
+                                ⚡
+                            </div>
+                            <div>
+                                <h3 class="text-xl">Manitoba Hydro</h3>
+                                <p class="text-gray-500">Over 97% renewable electricity</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400">
+                            Manitoba Hydro generates more than 97% of its electricity from hydroelectric dams,
+                            making the province one of the greenest electricity grids in North America.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-World Applications -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="text-center mb-12 fade-in">Real-World Applications</h2>
+
+            <div class="grid-2 gap-4">
+                <div class="card fade-in">
+                    <div class="text-4xl mb-4">🚛</div>
+                    <h3 class="text-xl mb-4 text-neon-blue">Long-Haul Trucking</h3>
+                    <p class="text-gray-300 mb-4">
+                        Green hydrogen has strong potential for <strong>long-haul trucking</strong> in cold
+                        climates such as Winnipeg and Brandon. Unlike battery-electric vehicles, hydrogen
+                        fuel cells:
+                    </p>
+                    <ul class="text-gray-400 space-y-2">
+                        <li class="flex items-start gap-2">
+                            <span class="text-neon-green">✓</span>
+                            Maintain performance in extreme cold (-30°C and below)
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-neon-green">✓</span>
+                            Offer faster refueling times (5-10 minutes vs. hours)
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-neon-green">✓</span>
+                            Provide greater range for cross-country routes
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card fade-in" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">❄️</div>
+                    <h3 class="text-xl mb-4 text-neon-green">Cold Climate Advantage</h3>
+                    <p class="text-gray-300 mb-4">
+                        Battery-electric vehicles struggle in Manitoba's harsh winters because:
+                    </p>
+                    <ul class="text-gray-400 space-y-2 mb-4">
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-400">✗</span>
+                            Battery capacity decreases significantly in cold
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-400">✗</span>
+                            Heating systems drain battery quickly
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-red-400">✗</span>
+                            Charging takes longer in freezing temperatures
+                        </li>
+                    </ul>
+                    <p class="text-gray-300">
+                        Hydrogen fuel cells generate their own heat as a by-product, helping keep vehicles
+                        warm while maintaining full efficiency.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Significance Section -->
+    <section class="section">
+        <div class="container">
+            <div class="max-w-3xl mx-auto text-center fade-in">
+                <h2 class="mb-6">Why This Matters</h2>
+                <p class="text-gray-300 text-lg mb-6">
+                    The chemistry learned in this unit directly connects to <span class="text-neon-green">environmental
+                        sustainability</span> at a local level. By understanding redox reactions, gas laws, and chemical
+                    bonding, students can see how chemistry plays a critical role in solving real-world problems.
+                </p>
+                <div class="card glow-green text-left">
+                    <h3 class="text-xl mb-4 gradient-text">Connecting Chemistry to Climate Action</h3>
+                    <div class="grid-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-neon-blue font-semibold mb-2">Redox Reactions</p>
+                            <p class="text-gray-400">Power the fuel cell and generate electricity without combustion</p>
+                        </div>
+                        <div>
+                            <p class="text-neon-blue font-semibold mb-2">Gas Laws</p>
+                            <p class="text-gray-400">Enable safe, high-pressure hydrogen storage in vehicles</p>
+                        </div>
+                        <div>
+                            <p class="text-neon-blue font-semibold mb-2">Chemical Bonding</p>
+                            <p class="text-gray-400">Explains the energy stored and released in reactions</p>
+                        </div>
+                        <div>
+                            <p class="text-neon-blue font-semibold mb-2">Electrolysis</p>
+                            <p class="text-gray-400">Produces green hydrogen using Manitoba's clean hydro power</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xl text-gray-300 mt-8">
+                    By learning these concepts, we gain the tools to understand — and shape —
+                    <span class="text-neon-green">Manitoba's clean-energy future</span>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2 class="text-center mb-8 fade-in">References</h2>
+            <p class="text-center text-gray-400 mb-8 fade-in">APA 7th Edition Format</p>
+
+            <div class="references max-w-4xl mx-auto fade-in">
+                <div class="reference-item">
+                    Government of Canada. (2020). <em>Hydrogen strategy for Canada: Seizing the opportunities
+                        for hydrogen</em>. Natural Resources Canada.
+                    https://www.nrcan.gc.ca/climate-change/the-hydrogen-strategy/23080
+                </div>
+
+                <div class="reference-item">
+                    Manitoba Hydro. (2023). <em>Corporate strategic plan 2023-2024</em>.
+                    https://www.hydro.mb.ca/corporate/strategic_plan/
+                </div>
+
+                <div class="reference-item">
+                    Office of Energy Efficiency & Renewable Energy. (2024). <em>Hydrogen fuel cell
+                        technologies</em>. U.S. Department of Energy.
+                    https://www.energy.gov/eere/fuelcells/hydrogen-fuel-cells
+                </div>
+
+                <div class="reference-item">
+                    Siemens Energy. (2022). <em>PEM electrolysis: The technology behind green hydrogen
+                        production</em>. Siemens Energy Global.
+                    https://www.siemens-energy.com/global/en/offerings/renewable-energy/hydrogen-solutions.html
+                </div>
+
+                <div class="reference-item">
+                    Toyota Motor Corporation. (2023). <em>Mirai fuel cell technology: How hydrogen
+                        fuel cells work</em>. Toyota Global Newsroom.
+                    https://global.toyota/en/mobility/fuel-cell/
+                </div>
+
+                <div class="reference-item">
+                    Zumdahl, S. S., & Zumdahl, S. A. (2017). <em>Chemistry</em> (10th ed.).
+                    Cengage Learning.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Home -->
+    <section class="section">
+        <div class="container text-center">
+            <h3 class="text-2xl mb-6">Thank You for Exploring Hydro-Gen</h3>
+            <p class="text-gray-300 mb-6 max-w-xl mx-auto">
+                This project demonstrates how the chemistry concepts from Grade 11 Chemistry (30S)
+                connect to real-world solutions for a sustainable future.
+            </p>
+            <a href="index.html" class="btn-primary">← Back to Home</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="logo mb-4">Hydro-Gen</p>
+            <p class="text-gray-500 text-sm">
+                Grade 11 Chemistry (30S) Final Project — Manitoba Curriculum<br>
+                Understanding the Science Behind Hydrogen Fuel Cells
+            </p>
+            <p class="text-gray-600 text-xs mt-4">
+                © 2026 Hydro-Gen Educational Project
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

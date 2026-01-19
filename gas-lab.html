@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn about gases, pressure, Boyle's Law, and molecular bonding in hydrogen fuel cells.">
+    <title>The Gas Lab | Hydro-Gen</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'carbon': '#050505',
+                        'carbon-light': '#0a0a0a',
+                        'carbon-card': '#111111',
+                        'neon-blue': '#00d4ff',
+                        'neon-green': '#39ff14',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-carbon text-white font-sans">
+    <!-- Particle Background -->
+    <div class="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="container flex items-center justify-between py-4">
+            <a href="index.html" class="logo">Hydro-Gen</a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center gap-2">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="redox-engine.html" class="nav-link">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link active">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link">The Manitoba Future</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-nav-toggle" class="md:hidden text-white p-2" aria-label="Toggle menu"
+                aria-expanded="false">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-card border-t border-white/10">
+            <div class="container py-4 flex flex-col gap-2">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="redox-engine.html" class="nav-link">The Redox Engine</a>
+                <a href="gas-lab.html" class="nav-link active">The Gas Lab</a>
+                <a href="manitoba-future.html" class="nav-link">The Manitoba Future</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-16">
+        <div class="container">
+            <p class="text-neon-blue mb-2 fade-in">Gases, Pressure, and Bonding</p>
+            <h1 class="gradient-text mb-6 fade-in">The Gas Lab</h1>
+            <p class="text-xl text-gray-300 max-w-2xl fade-in">
+                Discover how the Kinetic Molecular Theory and gas laws studied in Chemistry 30S
+                directly apply to real-world hydrogen storage.
+            </p>
+        </div>
+    </section>
+
+    <!-- Kinetic Molecular Theory Section -->
+    <section class="section">
+        <div class="container">
+            <div class="grid-2 items-center gap-4">
+                <div class="fade-in">
+                    <h2 class="mb-4">Kinetic Molecular Theory</h2>
+                    <p class="text-gray-300 text-lg mb-4">
+                        Hydrogen is a gas at room temperature, meaning its particles are <span
+                            class="text-neon-blue">far apart</span>
+                        and <span class="text-neon-blue">move rapidly</span> in all directions. This is explained by the
+                        Kinetic Molecular Theory:
+                    </p>
+                    <ul class="text-gray-300 space-y-3 mb-6">
+                        <li class="flex items-start gap-3">
+                            <span class="text-neon-green">•</span>
+                            Gas particles are in constant, random motion
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-neon-green">•</span>
+                            Particles collide with each other and container walls
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-neon-green">•</span>
+                            Temperature is a measure of average kinetic energy
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-neon-green">•</span>
+                            At higher pressures, particles are forced closer together
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="slide-in-right">
+                    <div class="card glow-blue text-center">
+                        <div class="text-5xl mb-4">💨</div>
+                        <h3 class="text-xl mb-2">The Storage Challenge</h3>
+                        <p class="text-gray-400">
+                            To store enough hydrogen for transportation, the gas must be compressed
+                            to <span class="text-neon-green font-bold">extremely high pressures</span> —
+                            typically around 700 bar (about 690 times atmospheric pressure).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Boyle's Law Calculator Section -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-center mb-4 fade-in">Hydrogen Pressure Calculator</h2>
+                <p class="text-center text-gray-400 mb-8 fade-in">
+                    Use Boyle's Law to calculate how much hydrogen compresses when stored in a 700-bar fuel tank.
+                </p>
+
+                <div class="calculator-container fade-in">
+                    <form id="boyles-calculator">
+                        <div class="mb-6">
+                            <label for="initial-volume" class="block text-lg mb-2">
+                                Initial Volume of H₂ at STP (in Liters):
+                            </label>
+                            <div class="flex gap-4">
+                                <input type="number" id="initial-volume" class="calculator-input flex-1"
+                                    placeholder="e.g., 100" step="0.01" min="0.01" required>
+                                <button type="submit" class="btn-primary whitespace-nowrap">
+                                    Calculate
+                                </button>
+                            </div>
+                            <p class="text-gray-500 text-sm mt-2">
+                                STP = Standard Temperature and Pressure (0°C, 1 atm)
+                            </p>
+                        </div>
+                    </form>
+
+                    <!-- Boyle's Law Formula -->
+                    <div class="mb-6 p-4 bg-carbon rounded-lg border border-white/10">
+                        <p class="text-gray-400 text-sm mb-2">Boyle's Law Formula:</p>
+                        <div class="formula text-xl">
+                            P₁V₁ = P₂V₂
+                        </div>
+                        <p class="text-gray-500 text-sm mt-2">
+                            At constant temperature, pressure and volume are inversely proportional.
+                        </p>
+                    </div>
+
+                    <!-- Output Area -->
+                    <div id="calculator-output" class="calculator-output">
+                        <p class="text-gray-500 text-center py-4">
+                            Enter a volume above to see the step-by-step calculation.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonding Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="text-center mb-12 fade-in">Chemical Bonding in Fuel Cells</h2>
+
+            <div class="grid-2 gap-4">
+                <div class="card fade-in">
+                    <h3 class="text-xl mb-4 text-neon-blue">Hydrogen (H₂)</h3>
+                    <p class="text-gray-300 mb-4">
+                        Hydrogen exists as a <strong>diatomic molecule</strong> with two hydrogen atoms
+                        sharing electrons in a <span class="text-neon-blue">covalent bond</span>.
+                    </p>
+                    <div class="formula mb-4">H—H</div>
+                    <p class="text-gray-400 text-sm">
+                        Non-polar molecule • Single covalent bond • Bond energy: 436 kJ/mol
+                    </p>
+                </div>
+
+                <div class="card fade-in" style="animation-delay: 0.1s;">
+                    <h3 class="text-xl mb-4 text-neon-green">Oxygen (O₂)</h3>
+                    <p class="text-gray-300 mb-4">
+                        Oxygen also exists as a <strong>diatomic molecule</strong>, but with a
+                        <span class="text-neon-green">double covalent bond</span> between the two oxygen atoms.
+                    </p>
+                    <div class="formula mb-4">O=O</div>
+                    <p class="text-gray-400 text-sm">
+                        Non-polar molecule • Double covalent bond • Bond energy: 498 kJ/mol
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto mt-12 fade-in">
+                <div class="card glow-green">
+                    <h3 class="text-xl mb-4 gradient-text">The Energy Balance</h3>
+                    <p class="text-gray-300 mb-4">
+                        In a fuel cell reaction, <strong>breaking</strong> the H–H and O=O bonds <span
+                            class="text-red-400">requires energy</span>,
+                        but <strong>forming</strong> new O–H bonds in water <span class="text-neon-green">releases even
+                            more energy</span>.
+                    </p>
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-4 my-6">
+                        <div class="text-center">
+                            <p class="text-red-400 text-sm mb-1">Energy Required</p>
+                            <p class="text-lg">Breaking H–H & O=O</p>
+                        </div>
+                        <div class="text-3xl text-gray-500">&lt;</div>
+                        <div class="text-center">
+                            <p class="text-neon-green text-sm mb-1">Energy Released</p>
+                            <p class="text-lg">Forming O–H bonds</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">
+                        This difference in energy is what powers the fuel cell and starts the entire energy cycle.
+                        The <span class="text-neon-blue">net energy release</span> is converted into electrical current.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation to Next Page -->
+    <section class="section section-dark">
+        <div class="container text-center">
+            <p class="text-gray-400 mb-4">Continue Learning</p>
+            <h3 class="text-2xl mb-6">Next: The Manitoba Future</h3>
+            <p class="text-gray-300 mb-6 max-w-xl mx-auto">
+                Discover how Manitoba's unique position in renewable energy makes it a leader
+                in green hydrogen production.
+            </p>
+            <a href="manitoba-future.html" class="btn-primary">Explore Manitoba's Future →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p class="logo mb-4">Hydro-Gen</p>
+            <p class="text-gray-500 text-sm">
+                Grade 11 Chemistry (30S) Final Project — Manitoba Curriculum<br>
+                Understanding the Science Behind Hydrogen Fuel Cells
+            </p>
+            <p class="text-gray-600 text-xs mt-4">
+                © 2026 Hydro-Gen Educational Project
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
